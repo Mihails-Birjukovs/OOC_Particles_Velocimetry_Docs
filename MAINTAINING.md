@@ -18,6 +18,10 @@ The private `Mihails-Birjukovs/OOC_Particles_Velocimetry` repository is the auth
 
 These nine pages formed the initial publication allowlist. The expanded science pages are maintained alongside them in the private source repository, with an explicitly updated allowlist and Zensical navigation. The pipeline SVG is an original schematic; one approved historical-v5 figure is separately rights reserved; further imagery still requires individual rights review. New content requires explicit scientific/privacy review and changes to `scripts/validate_public_docs.py` and `zensical.toml`.
 
+## December 2026 development snapshot
+
+The private authoritative `site-content/development/index.md` and `site-content/assets/development-roadmap.svg` map to `docs/development/index.md` and `docs/assets/development-roadmap.svg`. The new SVG is an original conceptual schematic, not experimental imagery. The two paths are explicitly added to the validator and navigation. The source branch contains development candidates; no release or solver-result claim follows from documentation publication. The existing experimental montage and institutional artwork remain unchanged.
+
 ## Updating the site
 
 1. Edit and review the authoritative documentation in the private repository.

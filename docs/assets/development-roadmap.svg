@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" role="img" aria-labelledby="title desc">
+<title id="title">OOC development architecture</title><desc id="desc">Conceptual workflow from image acquisitions through optional contrast correction and channel segmentation to 2D and 3D flow reconstruction. Future stages are not measured results.</desc>
+<rect width="1000" height="640" rx="18" fill="#f3f7fa"/>
+<style>text{font-family:Arial,sans-serif;fill:#123454;font-size:19px}.h{font-size:23px;font-weight:bold}.small{font-size:16px}.box{fill:#fff;stroke:#004b8e;stroke-width:2}.future{fill:#fff;stroke:#50718c;stroke-width:2;stroke-dasharray:7 5}.link{fill:none;stroke:#50718c;stroke-width:2.5;marker-end:url(#arrow)}</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#50718c"/></marker></defs>
+<rect class="box" x="290" y="24" width="420" height="68" rx="12"/><text class="h" x="500" y="52" text-anchor="middle">Depth-plane image sequences</text><text class="small" x="500" y="76" text-anchor="middle">Raw TIFF · acquisition indices · calibration</text>
+<path class="link" d="M500 92V112H257V132"/><path class="link" d="M500 112H743V132"/>
+<rect class="box" x="45" y="132" width="424" height="98" rx="12"/><text class="h" x="257" y="162" text-anchor="middle">Python-first image processing</text><text class="small" x="257" y="188" text-anchor="middle">WL reference · optional contrast correction</text><text class="small" x="257" y="211" text-anchor="middle">Raw / enhanced / segmented particles</text>
+<rect class="future" x="531" y="132" width="424" height="98" rx="12"/><text class="h" x="743" y="162" text-anchor="middle">Channel segmentation</text><text class="small" x="743" y="188" text-anchor="middle">Channel masks · wall and obstacle geometry</text><text class="small" x="743" y="211" text-anchor="middle">Independent boundary validation</text>
+<path class="link" d="M257 230V254H500V278"/><path class="link" d="M743 230V254H500"/>
+<rect class="future" x="245" y="278" width="510" height="91" rx="12"/><text class="h" x="500" y="309" text-anchor="middle">Mask-aware 2WCF-SVD / PIV / PTV</text><text class="small" x="500" y="335" text-anchor="middle">Displacement arrays · confidence · calibrated coordinates</text><text class="small" x="500" y="356" text-anchor="middle">First outputs: vectors · streamlines · video</text>
+<path class="link" d="M500 369V389H257V410"/><path class="link" d="M500 389H743V410"/>
+<rect class="future" x="45" y="410" width="424" height="107" rx="12"/><text class="h" x="257" y="444" text-anchor="middle">2D boundary-conditioned DFI</text><text class="small" x="257" y="471" text-anchor="middle">Wall lift · valid measurement support</text><text class="small" x="257" y="495" text-anchor="middle">Known-flow and near-wall validation</text>
+<rect class="future" x="531" y="410" width="424" height="107" rx="12"/><text class="h" x="743" y="439" text-anchor="middle">3D geometry + field assembly</text><text class="small" x="743" y="465" text-anchor="middle">Registered slices · surfaces · observability</text><text class="small" x="743" y="490" text-anchor="middle">3D lift-enabled DFI · appropriate no-slip</text>
+<path class="link" d="M257 517V539H500V553"/><path class="link" d="M743 517V539H500"/>
+<rect class="future" x="180" y="553" width="640" height="62" rx="12"/><text class="h" x="500" y="581" text-anchor="middle">Scientific analysis and visualization</text><text class="small" x="500" y="602" text-anchor="middle">Statistics · modal analysis · derived quantities and uncertainty</text>
+<text class="small" x="22" y="635">Dashed outlines: future coupling / research gates. Conceptual schematic only.</text>
+</svg>
