@@ -1,6 +1,6 @@
 # Development status and roadmap
 
-**Status snapshot: 7 December 2026.** The released Mathematica v5.2 preprocessing and detection workflow remains the canonical scientific reference. The Python port is a development candidate, not an installed production release. The intended OFV engine is the separate [modular 2WCF-SVD solver](https://github.com/pienins/Optical-flow-svd-and-fourier-filtering/tree/adb408042bb48e24332af18d7a2670d31fcc5433). No new experimental displacement field has yet been computed by the coupled pipeline.
+**Status snapshot: 9 December 2026.** The released Mathematica v5.2 preprocessing and detection workflow remains the canonical scientific reference. The Python port is a development candidate, not an installed production release. The intended OFV engine is the separate [modular 2WCF-SVD solver](https://github.com/pienins/Optical-flow-svd-and-fourier-filtering/tree/adb408042bb48e24332af18d7a2670d31fcc5433). No new experimental displacement field has yet been computed by the coupled pipeline.
 
 ![Planned two-language and multidimensional development architecture, not measured data](../assets/development-roadmap.svg)
 
@@ -11,23 +11,23 @@
 | Capability | Mathematica | Python development candidate |
 | --- | --- | --- |
 | TIFF ingestion, ordering, crop | Released v5.2 workflow | Exact 100-frame historical crop and lossless single-page TIFF interchange regression |
-| Temporal projections | Native helper, sample SD; singleton-chunk hazard | Full-field Float64 streaming reference qualified against native Real32; optimized backend pending |
+| Temporal projections | Native helper, sample SD; singleton-chunk hazard | Full-field Float64 streaming reference qualified; Linux NumPy/SciPy candidate passes manufactured tests |
 | Default top-hat | Native DiskMatrix[5] | 97-element footprint, opening and subtraction exactly matched on held-out full frame |
 | Intensity adjustment | Native ImageAdjust | One-count approximation on full-frame holdout, exact quantization not qualified |
-| Optional contrast homogenization | New standalone guarded native helper; not integrated in released notebook | Default-off callable interface and quantile scaling tested; brightness equalization backend pending |
-| Background correction and enhancement | Existing notebook | Port and intermediate-stage parity pending |
+| Optional contrast homogenization | New standalone guarded native helper; not integrated in released notebook | Default-off grayscale quadratic candidate and quantile scaling pass combined native ROI tests; guarded edge cases and full-field qualification pending |
+| Background correction and enhancement | Existing notebook | Signed Real32 background and combined enhancement candidates pass native ROI comparisons; full sequence pending |
 | Particle masks and centroids | Existing notebook; historical detection-count evidence | Independent mask and centroid parity pending |
 | 2WCF-SVD coupling | Planned | Input format and configuration parser qualified; actual solver execution pending |
 | PIV and PTV trajectories | Future integration | Future integration |
 
-The Python code is kept on a separate development branch, not merged into the released baseline. At this snapshot, 46 first-party unit tests pass on Windows Python 3.14; the original notebook remains unchanged.
+The Python code is kept on a separate development branch, not merged into the released baseline. At this snapshot, 94 first-party unit tests pass on Windows Python 3.14, with five separate Linux vectorization tests; the original notebook remains unchanged.
 
 ### Measured numerical evidence
 
 - Raw TIFF decoding and independently reimported lossless interchange: 100 frames of 1344 × 1024 pixels, 137,625,600 values, zero differences in each comparison.
 - Full-field temporal projection comparison, 100 frames: 5,505,024 output values, zero violations of absolute normalized tolerance 5e-7. Maximum observed error 3.22e-8 (mean). This is tolerance-based, not bitwise Real32 equivalence.
 - Default-scale morphology: held-out full frame, 1,376,256 pixels each for opening and top-hat, zero differences. Approximate ImageAdjust differed by one uint16 count in 287 pixels; exact gate remains open.
-- Contrast quantile scaling: 16 cases (native equalized inputs, four quantiles), 27,648 output values, exact Real32 equality on these inputs. This does not qualify a Python replacement for BrightnessEqualize. Standalone native wrapper passed eight guard/identity/formula checks.
+- Contrast quantile scaling: 16 cases (native equalized inputs, four quantiles), 27,648 output values, exact Real32 equality on these inputs. Standalone native wrapper passed eight guard/identity/formula checks. Subsequent independent grayscale global quadratic candidate: 7,865 held-out values within mixed 5e-7 tolerance; combined enhancement and optional contrast: 25,648 values within mixed 5e-6 tolerance. Deliberate rejection of nonpositive fitted fields is not universal native equivalence.
 - Three numerical pilot profiles accepted by the actual upstream 2WCF configuration parser. No flow-accuracy claim is made from parsing.
 - Baseline qualification is limited to the specified test cases and software versions, not a guarantee of other acquisitions.
 
@@ -76,11 +76,11 @@ assert contrast_homogenize(a) is a
 hat = white_tophat_disk5(a)
 ```
 
-The Python contrast option accepts an explicitly supplied experimental equalizer callback. Enabling without that backend raises an error. It must not be presented as a completed native-equivalent BrightnessEqualize port.
+The original Python contrast interface accepts an explicitly supplied equalizer callback. A new experimental `enhance_candidate` combines the tested grayscale quadratic fit, square root, max filter and adjustment with optional contrast correction. It is not yet a full-field or production-qualified replacement; invalid fitted fields raise explicit errors.
 
 ### Planned uv setup (not yet a qualified installation recipe)
 
-The intended portable distribution uses verified platform-specific uv, a pinned project-local Python 3.13 interpreter, locked binary dependencies and an explicit setup consent/readiness test. No global installation or administrator privileges should be necessary. Current candidate package metadata has been screened, but the full dependency closure, actual wheel review, native-library qualification and lock are outstanding. The existing workstation environment is not adopted automatically.
+The intended portable distribution uses verified platform-specific uv, a pinned project-local Python 3.13 interpreter, locked binary dependencies and an explicit setup consent/readiness test. No global installation or administrator privileges should be necessary. A 26-wheel declared Windows closure was acquired and statically audited, but embedded native-component advisories, runtime admission and the lock remain outstanding. A separate existing Linux analysis runtime was used for first-party manufactured numerical and visualization controls, not native release qualification. The existing workstation environment is not adopted automatically.
 
 After the lock and setup have passed qualification, the expected developer workflow is:
 
@@ -124,6 +124,12 @@ Retain numerical vector arrays, accepted/rejected support, metadata and source i
 \]
 
 For anisotropic calibration use the corresponding axis scales and coordinate transformation. Videos and images are derived research data; keep restricted outputs private unless separately authorized.
+
+## December 9 development update
+
+The approved B5 program adds explicit nonoverlapping paired acquisition, field statistics and an independent flow-rate-normalized rectangular-duct reference. A 100-frame manufactured dispatch test calls exactly 50 pairs using one plane-wide normalization range. A separate OpenCV control (not 2WCF, not experimental data) generated three accepted-mask vector overlays, speed-colored streamlines, numerical fields and a three-frame readback-verified video. A NumPy/SciPy candidate matched independent synthetic projection and morphology references; timing is not a native workstation benchmark. Actual upstream solver execution, paired solver integration and experimental visualization remain open.
+
+The straight-channel validation campaign requires independently verified geometry, physical pixel size, exposure separation within each pair, depth registration, valid-vector statistics and held-out reference comparisons before tuning. No new collaborator data or derived imagery are published here.
 
 ## Near-term gates (Python first)
 
