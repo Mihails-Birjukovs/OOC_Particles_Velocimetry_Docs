@@ -30,6 +30,10 @@ This site explains the research workflow from raw DynamicStudio TIFF sequences t
 - [Read the scientific methods](methods/index.md) — image enhancement, segmentation, artifact rejection, and centroid extraction.
 - [Understand the evidence](validation/index.md) — what was validated and what remains unproven.
 
+## Current development
+
+The Python port and modular 2WCF-SVD integration are under active development. See the [development status, setup and research roadmap](development/index.md) for measured qualification results, current limitations, planned uv installation, optional contrast homogenization, and future channel-aware 2D/3D reconstruction. The released Mathematica baseline remains unchanged.
+
 ## Validated baseline
 
 The current software is **v5.2**, promoted from the user-tested v5.1 notebook after an end-to-end run in Windows Mathematica 12.1.1. The version promotion changed notebook identity and explanatory text, not executable processing cells.

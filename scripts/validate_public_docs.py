@@ -33,6 +33,8 @@ EXPECTED = {
     "assets/real-run1-historical-v5.svg",
     "tutorials/synthetic-sequence.md",
     "tutorials/real-run1.md",
+    "development/index.md",
+    "assets/development-roadmap.svg",
 }
 BLOCKED_EXTENSIONS = {".nb", ".wl", ".7z", ".tif", ".tiff", ".csv", ".pdf", ".edoc"}
 BLOCKED_PATHS = (r"D:\\\\BIG DATA", r"/mnt/data/", r"/home/oai/")

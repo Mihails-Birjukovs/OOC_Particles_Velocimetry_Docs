@@ -31,6 +31,7 @@ nav = [
   ] },
   { "Examples" = "examples/index.md" },
   { "Validation" = "validation/index.md" },
+  { "Development roadmap" = "development/index.md" },
   { "Research & references" = "research/index.md" },
   { "Credits & provenance" = "credits/index.md" },
   { "Licensing" = "licensing/index.md" },
